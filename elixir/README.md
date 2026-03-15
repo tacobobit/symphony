@@ -173,6 +173,25 @@ The observability UI now runs on a minimal Phoenix stack:
 make all
 ```
 
+## Writable-fork pilot checkpoint
+
+When running pilot issues against a writable fork, you can validate that your local `fork`
+remote points to the expected repository and that a target branch is actually present upstream:
+
+```bash
+cd elixir
+mise exec -- mix pilot.writable_fork.check \
+  --repo tacobobit/symphony \
+  --branch bob/bob-33-example \
+  --remote fork
+```
+
+The task fails fast when:
+
+- the selected remote does not match the expected GitHub repo slug
+- the branch is missing on the remote
+- git cannot query the remote
+
 Run the real external end-to-end test only when you want Symphony to create disposable Linear
 resources and launch a real `codex app-server` session:
 
